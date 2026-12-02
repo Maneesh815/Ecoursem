@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Courses Management System</title>
+<style>
+:root{--p:#7c3aed;--pd:#5b21b6;--pl:#ede9fe;--bg:#f6f5fb;--card:#fff;--tx:#1f1b2e;--mu:#7a7590;--bd:#ece9f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px 1fr 290px;gap:18px;padding:18px;min-height:100vh}
+.panel{background:var(--card);border-radius:20px;padding:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--pd);margin-bottom:28px}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal}
+.side h4{font-size:12px;color:var(--mu);font-weight:600;margin:22px 0 8px;letter-spacing:.04em}
+.nav button{display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border-radius:10px;color:#3d3853;text-align:left}
+.nav button:hover{background:var(--bg)}
+.nav button.on{color:var(--p);font-weight:600;background:var(--pl)}
+.nav .out{color:#e5484d}
+.friend{display:flex;gap:10px;align-items:center;padding:7px 0}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#5b21b6);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.friend small,.mini small{display:block;color:var(--mu);font-size:11px}
+.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.top{display:flex;gap:12px}
+.top input{flex:1;padding:13px 16px;border:1px solid var(--bd);border-radius:12px;background:#fff;font:inherit}
+.top select{padding:0 12px;border:1px solid var(--bd);border-radius:12px;background:#fff;font:inherit}
+.hero{background:var(--p);color:#fff;border-radius:20px;padding:34px;position:relative;overflow:hidden}
+.hero small{font-size:11px;opacity:.85}
+.hero h1{font-size:28px;line-height:1.25;margin:8px 0 22px;max-width:380px}
+.hero .join{background:#111;color:#fff;border-radius:20px;padding:9px 16px}
+.hero::after{content:"✦";position:absolute;right:50px;top:10px;font-size:150px;opacity:.18}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+.stat .ic{width:40px;height:40px;border-radius:50%;background:var(--pl);display:grid;place-items:center;flex:none}
+.stat small{color:var(--mu);display:block}
+.stat b{font-size:15px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec h3{font-size:16px}
+.sec a{color:var(--p);font-size:12px;cursor:pointer;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.course{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.thumb{height:110px;border-radius:12px;display:grid;place-items:center;font-size:40px;color:#fff;font-weight:800}
+.tag{align-self:flex-start;background:var(--pl);color:var(--p);font-size:10px;padding:3px 9px;border-radius:10px;font-weight:600}
+.course h5{font-size:13px;line-height:1.35}
+.bar{height:6px;background:#e5e2f0;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p);border-radius:6px}
+.course .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{background:var(--p);color:#fff;border-radius:14px;padding:6px 14px;font-size:12px;font-weight:600}
+.btn:hover{background:var(--pd)}
+.btn.ghost{background:var(--pl);color:var(--p)}
+.btn.done{background:#dcfce7;color:#15803d}
+.tbl{background:#fff;border-radius:18px;padding:8px 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-size:11px;color:var(--mu);font-weight:600;padding:12px 8px}
+td{padding:12px 8px;border-top:1px solid var(--bd);font-size:13px}
+.pill{background:var(--pl);color:var(--p);font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600}
+.right{text-align:center}
+.ring{width:88px;height:88px;border-radius:50%;margin:10px auto 8px;background:conic-gradient(var(--p) calc(var(--v)*1%),#e5e2f0 0);display:grid;place-items:center}
+.ring span{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--pd);font-size:18px}
+.right p{color:var(--mu);font-size:12px;margin-top:4px}
+.chart{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:110px;margin:22px 0}
+.chart i{width:20px;border-radius:4px 4px 0 0;background:linear-gradient(var(--p),#c4b5fd)}
+.mini{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 0;border-top:1px solid var(--bd)}
+.mini div:nth-child(2){flex:1}
+.view{display:none;flex-direction:column;gap:18px}.view.on{display:flex}
+.list{background:#fff;border-radius:18px;padding:6px 18px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--bd)}
+.item:first-child{border-top:0}
+.item small{color:var(--mu);display:block;margin-top:2px}
+.form{background:#fff;border-radius:18px;padding:22px;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.form input,.form select{padding:11px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:1100px){.app{grid-template-columns:200px 1fr}.right-p{display:none}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.side{order:2}}
+.swap{color:var(--p);font-size:12px;text-decoration:underline;cursor:pointer;text-align:center}
+.form.wide{max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center}
+.form.wide input{flex:2;min-width:180px}.form.wide select{flex:1;min-width:130px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel side">
+    <div class="logo"><i>✦</i>E-Courses</div>
+    <h4>OVERVIEW</h4>
+    <nav class="nav" id="nav">
+      <button data-v="dash" class="on">🏠 Dashboard</button>
+      <button data-v="courses">📚 My courses</button>
+      <button data-v="tasks">📝 Quizzes &amp; assignments</button>
+      <button data-v="books">📖 E-textbooks</button>
+      <button data-v="cert">🎓 Certificates</button>
+    </nav>
+    <h4>CLASSMATES</h4>
+    <div class="friend"><div class="av">TN</div><div>Thejas N S<small>Section C</small></div></div>
+    <div class="friend"><div class="av">TS</div><div>Thuljapur Shashanth<small>Section C</small></div></div>
+    <div class="friend"><div class="av">TR</div><div>Thushar R<small>Section C</small></div></div>
+    <h4>SETTINGS</h4>
+    <nav class="nav"><button data-v="account">⚙️ Account</button><button class="out" id="logout">↪ Logout</button></nav>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <input id="q" type="search" placeholder="Search your course here…" aria-label="Search courses">
+      <select id="cat" aria-label="Filter by category"><option value="">All</option><option>Frontend</option><option>Backend</option><option>Database</option><option>AI/ML</option></select>
+    </div>
+
+    <section class="view on" id="dash">
+      <div class="hero"><small>ONLINE COURSE</small><h1>Sharpen your skills with college-approved online courses</h1><button class="join" data-go="courses">Browse courses</button></div>
+      <div class="stats">
+        <div class="stat"><div class="ic">📘</div><div><small>Courses enrolled</small><b id="s1">0</b></div></div>
+        <div class="stat"><div class="ic">✅</div><div><small>Assignments submitted</small><b id="s2">0</b></div></div>
+        <div class="stat"><div class="ic">🏅</div><div><small>Certificates earned</small><b id="s3">0</b></div></div>
+      </div>
+      <div><div class="sec"><h3>Continue learning</h3><a data-go="courses">See all</a></div><div class="grid" id="cont"></div></div>
+      <div><div class="sec"><h3>Your instructors</h3></div>
+        <div class="tbl"><table><thead><tr><th>Instructor</th><th>Type</th><th>Course</th><th>Details</th></tr></thead><tbody id="ins"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="courses">
+      <div class="sec"><h3>All courses</h3><span id="cnt" style="color:var(--mu)"></span></div>
+      <div class="form wide" id="addc" style="display:none">
+        <input id="ct" type="text" placeholder="New course title" aria-label="New course title">
+        <select id="cc" aria-label="Category"><option>Frontend</option><option>Backend</option><option>Database</option><option>AI/ML</option></select>
+        <select id="ci" aria-label="Instructor"></select>
+        <button class="btn" id="addbtn">Add course</button>
+      </div>
+      <div class="grid" id="all"></div>
+    </section>
+
+    <section class="view" id="tasks">
+      <div class="sec"><h3>Quizzes &amp; assignments</h3></div>
+      <div class="list" id="tl"></div>
+    </section>
+
+    <section class="view" id="books">
+      <div class="sec"><h3>E-textbooks (online &amp; offline courses)</h3></div>
+      <div class="list" id="bl"></div>
+    </section>
+
+    <section class="view" id="cert">
+      <div class="sec"><h3>Certificates</h3></div>
+      <div class="list" id="cl"></div>
+    </section>
+
+    <section class="view" id="account">
+      <div class="sec"><h3>Account</h3></div>
+      <div class="list" id="acc"></div>
+    </section>
+
+    <section class="view" id="login">
+      <div class="sec"><h3 id="ftitle">Sign in</h3></div>
+      <div class="form">
+        <input id="nm" type="text" placeholder="Full name" aria-label="Full name" autocomplete="name" style="display:none">
+        <input id="em" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+        <input id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+        <select id="role" aria-label="Role"><option value="Student">Student</option><option value="Instructor">Instructor</option><option value="Admin">Admin</option></select>
+        <button class="btn" id="signin">Sign in</button>
+        <a class="swap" id="swap">New here? Create an account</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel right right-p">
+    <div style="display:flex;justify-content:space-between"><b>Your profile</b><span>⋮</span></div>
+    <div class="ring" id="ring" style="--v:0"><span id="pc">0%</span></div>
+    <b id="hi">Welcome, Guest</b>
+    <p>Continue your journey and achieve your target</p>
+    <div class="chart" id="chart" aria-label="Weekly progress"></div>
+    <div class="sec" style="text-align:left"><h3 style="font-size:15px">Your mentors</h3></div>
+    <div id="mn"></div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>n.split(" ").map(w=>w[0]).slice(0,2).join("");
+const greet=()=>{const h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"};
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)};
+
+/* ===== talk to the PHP backend ===== */
+async function api(path,body){
+  const opt=body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-Requested-With":"XMLHttpRequest"},body:JSON.stringify(body)};
+  let r,d;
+  try{r=await fetch("api/"+path,opt)}catch(e){throw new Error("Cannot reach the server. Start Apache in XAMPP and open http://localhost/ecms/")}
+  try{d=await r.json()}catch(e){throw new Error("Server did not return JSON. Open the site through http://localhost/ecms/ (not as a file).")}
+  if(!r.ok)throw new Error(d.error||"Request failed");
+  return d;
+}
+const act=async fn=>{try{await fn()}catch(e){toast(e.message)}};
+
+/* ===== state ===== */
+const blank=()=>({user:null,courses:[],tasks:[],books:[],mentors:[],certs:[],stats:{enrolled:0,submitted:0,certificates:0,avg:0}});
+let S=blank(), reg=false;
+async function load(){S=await api("data.php");render()}
+
+/* ===== rendering ===== */
+function card(c){
+  return `<article class="course"><div class="thumb" style="background:linear-gradient(135deg,${esc(c.gradient)})">${esc(c.icon)}</div>
+  <span class="tag">${esc(c.category)}</span><h5>${esc(c.title)}</h5>
+  <div class="bar"><i style="width:${c.enrolled?c.progress:0}%"></i></div>
+  <div class="row"><div style="display:flex;gap:6px;align-items:center"><div class="av" style="width:24px;height:24px;font-size:10px">${esc(ini(c.instructor))}</div><small>${esc(c.instructor)}</small></div>
+  <button class="btn ${c.enrolled?'ghost':''}" data-enrol="${c.id}">${c.enrolled?(c.progress>=100?'Completed':'Open'):'Enrol'}</button></div></article>`;
+}
+function filtered(){
+  const q=$("#q").value.toLowerCase(),k=$("#cat").value;
+  return S.courses.filter(c=>(!k||c.category===k)&&(c.title.toLowerCase().includes(q)||c.instructor.toLowerCase().includes(q)));
+}
+function render(){
+  const f=filtered(),u=S.user,staff=u&&(u.role==="Instructor"||u.role==="Admin");
+  $("#all").innerHTML=f.length?f.map(card).join(""):"<p>No courses match. Try a different search or category.</p>";
+  $("#cnt").textContent=f.length+" found";
+  $("#cont").innerHTML=S.courses.filter(c=>c.enrolled&&c.progress<100).slice(0,3).map(card).join("")||"<p>Enrol in a course to see it here.</p>";
+  $("#ins").innerHTML=S.courses.slice(0,4).map(c=>`<tr><td><b>${esc(c.instructor)}</b></td><td><span class="pill">${esc(c.category)}</span></td><td>${esc(c.title)}</td><td><button class="btn ghost" data-inst="${esc(c.instructor)}">Show details</button></td></tr>`).join("");
+  $("#tl").innerHTML=S.tasks.map(x=>`<div class="item"><div><b>${esc(x.title)}</b><small>${esc(x.subject)} · ${esc(x.detail)} · Due ${fmt(x.due_date)}</small></div>
+    <button class="btn ${x.submitted?'done':''}" data-task="${x.id}">${x.submitted?'Submitted':(x.type==='Quiz'?'Start quiz':'Submit')}</button></div>`).join("");
+  $("#bl").innerHTML=S.books.map(b=>`<div class="item"><div><b>${esc(b.title)}</b><small>${esc(b.format)} · Free for enrolled students</small></div><button class="btn ghost" data-book="${esc(b.title)}">Read</button></div>`).join("");
+  $("#cl").innerHTML=S.certs.length?S.certs.map(c=>`<div class="item"><div><b>${esc(c.title)}</b><small>Completed ${fmt(c.issued)} · ID ${esc(c.cert_code)} · Issued by RV University</small></div><button class="btn" data-cert="${c.course_id}">Download</button></div>`).join(""):"<div class='item'>Finish a course to earn your first certificate.</div>";
+  $("#s1").textContent=S.stats.enrolled;$("#s2").textContent=S.stats.submitted;$("#s3").textContent=S.stats.certificates;
+  $("#ring").style.setProperty("--v",S.stats.avg);$("#pc").textContent=S.stats.avg+"%";
+  $("#hi").textContent=u?greet()+", "+u.name:"Welcome, Guest";
+  $("#mn").innerHTML=S.mentors.map(m=>`<div class="mini"><div class="av">${esc(ini(m.name))}</div><div>${esc(m.name)}<small>${esc(m.designation)}</small></div><button class="btn ${m.followed?'ghost':''}" data-follow="${m.id}">${m.followed?'Following':'Follow'}</button></div>`).join("");
+  $("#acc").innerHTML=u?`<div class="item"><div><b>${esc(u.name)}</b><small>${esc(u.email)} · ${esc(u.role)}</small></div></div>`:"";
+  $("#addc").style.display=staff?"flex":"none";
+  const sel=$("#ci"),keep=sel.value;
+  sel.innerHTML=S.mentors.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");
+  if(keep)sel.value=keep;
+}
+function show(v){
+  if(!S.user)v="login";
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id===v));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+}
+
+/* ===== sign in / register ===== */
+function setMode(r){
+  reg=r;
+  $("#nm").style.display=r?"":"none";
+  const a=$("#role").querySelector("option[value=Admin]");a.hidden=r;a.disabled=r;
+  if(r&&$("#role").value==="Admin")$("#role").value="Student";
+  $("#signin").textContent=r?"Create account":"Sign in";
+  $("#ftitle").textContent=r?"Create account":"Sign in";
+  $("#swap").textContent=r?"Already registered? Sign in":"New here? Create an account";
+  $("#pw").autocomplete=r?"new-password":"current-password";
+}
+$("#swap").addEventListener("click",()=>setMode(!reg));
+$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#signin").click()});
+$("#signin").addEventListener("click",()=>act(async()=>{
+  const em=$("#em").value.trim(),pw=$("#pw").value,role=$("#role").value;
+  if(!/^\S+@\S+\.\S+$/.test(em))return toast("Enter a valid email address");
+  if(pw.length<6)return toast("Password must be at least 6 characters");
+  let r;
+  if(reg){
+    const nm=$("#nm").value.trim();
+    if(nm.length<2)return toast("Enter your full name");
+    r=await api("auth.php?action=register",{name:nm,email:em,password:pw,role});
+  }else r=await api("auth.php?action=login",{email:em,password:pw,role});
+  S.user=r.user;$("#pw").value="";
+  await load();toast(reg?"Account created":"Signed in");show("dash");
+}));
+$("#logout").addEventListener("click",()=>act(async()=>{
+  if(S.user)await api("auth.php?action=logout",{});
+  S=blank();setMode(false);render();show("login");toast("Signed out");
+}));
+
+/* ===== actions ===== */
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-v],[data-go]");
+  if(g){show(g.dataset.v||g.dataset.go);return}
+  const en=e.target.closest("[data-enrol]");
+  if(en)return act(async()=>{
+    const c=S.courses.find(x=>x.id===+en.dataset.enrol);
+    if(!c.enrolled){await api("enroll.php",{course_id:c.id});toast("Enrolled successfully")}
+    else{const r=await api("progress.php",{course_id:c.id});toast(r.message)}
+    await load();
+  });
+  const t=e.target.closest("[data-task]");
+  if(t)return act(async()=>{await api("submit.php",{task_id:+t.dataset.task});toast("Submitted");await load()});
+  const b=e.target.closest("[data-book]");if(b)return toast("Opening "+b.dataset.book);
+  const c=e.target.closest("[data-cert]");
+  if(c)return window.open("api/certificate.php?course_id="+encodeURIComponent(c.dataset.cert),"_blank");
+  const f=e.target.closest("[data-follow]");
+  if(f)return act(async()=>{await api("follow.php",{instructor_id:+f.dataset.follow});await load()});
+  const i=e.target.closest("[data-inst]");
+  if(i){$("#q").value=i.dataset.inst;show("courses");render()}
+});
+$("#q").addEventListener("input",()=>{show("courses");render()});
+$("#cat").addEventListener("change",()=>{show("courses");render()});
+$("#addbtn").addEventListener("click",()=>act(async()=>{
+  const title=$("#ct").value.trim();
+  if(title.length<3)return toast("Enter a course title");
+  await api("course_add.php",{title,category:$("#cc").value,instructor_id:+$("#ci").value});
+  $("#ct").value="";await load();toast("Course added");
+}));
+
+/* ===== chart + start-up ===== */
+$("#chart").innerHTML=[35,55,45,80,60,95,70].map(h=>`<i style="height:${h}%"></i>`).join("");
+(async()=>{
+  try{
+    const r=await api("auth.php?action=me");S.user=r.user;
+    if(S.user){await load();show("dash")}else{render();show("login")}
+  }catch(e){render();show("login");toast(e.message)}
+})();
+</script>
+</body>
+</html>
